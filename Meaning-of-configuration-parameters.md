@@ -1,11 +1,4 @@
-### Meaning of configuration parameters
-
-* `cfg-files` are structures of neural networks: https://github.com/AlexeyAB/darknet/tree/master/cfg
-* `weights-files` are weights for these neural networks.
-
-----
-
-**Parameters:**
+**CFG-Parameters in the `[net]` section:**
 
 1. `[net]` section
     * `batch=1` - number of samples (images, letters, ...) which will be precossed in one batch
