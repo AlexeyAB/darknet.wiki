@@ -20,31 +20,52 @@
 
     * `inputs=256` - network size (inputs) is used for non-image data: letters, prices, any custom data
 
-* For training only:
+**For training only**
+
+* Data augmentation:
+
+    * `angle=0` - randomly rotates images during training (classification only)
+
+    * `saturation = 1.5` - randomly changes saturation of images during training
+
+    * `exposure = 1.5` - randomly changes exposure (brightness) during training
+
+    * `hue=.1` - randomly changes hue (color) during training https://en.wikipedia.org/wiki/HSL_and_HSV
+
+    * `blur=1` - blur will be applied randomly in 50% of the time: if `1` - will be blured background except objects with `blur_kernel=31`, if `>1` - will be blured whole image with `blur_kernel=blur` (detection only, if OpenCV is used)
+
+    * `min_crop=224` - minimum size of randomly cropped image (classification only)
+
+    * `max_crop=448` - maximum size of randomly cropped image (classification only)
+
+    * `aspect=.75` - aspect ration can be changed during croping from `0.75` - to `1/0.75` (classification only)
+
+
+
+* Optimizator:
 
     * `momentum=0.9` - accumulation of movement, how much the history affects the further change of weights (optimizer)
 
     * `decay=0.0005` - a weaker updating of the weights for typical features, it eliminates dysbalance in dataset (optimizer) http://cs231n.github.io/neural-networks-3/
 
-    * `angle=0` - randomly rotates images during training (data augmentation)
-
-    * `saturation = 1.5` - randomly changes saturation of images during training (data augmentation)
-
-    * `exposure = 1.5` - randomly changes exposure (brightness) during training (data augmentation)
-
-    * `hue=.1` - randomly changes hue (color) during training (data augmentation) https://en.wikipedia.org/wiki/HSL_and_HSV
-
     * `learning_rate=0.001` - initial learning rate for training
 
-    * `burn_in=1000` - initial burn_in will be processed for the first 1000 iterations
+    * `burn_in=1000` - initial burn_in will be processed for the first 1000 iterations, `current_learning rate = learning_rate * pow(iterations / burn_in, power) = 0.001 * pow(iterations/1000, 4)` where is `power=4` by default
 
     * `max_batches = 500200` - the training will be processed for this number of iterations (batches)
 
-    * `policy=steps` - policy for changing learning rate: `CONSTANT (default), SGDR, STEPS, STEP, SIG, EXP, POLY, RANDOM`
+    * `policy=steps` - policy for changing learning rate: `constant (by default), sgdr, steps, step, sig, exp, poly, random` (f.e., if `policy=random` - then current learning rate will be changed in this way `= learning_rate * pow(rand_uniform(0,1), power)`)
 
-    * `steps=8000,9000` - steps for `policy=steps`, at these numbers of iterations the learning rate will be multiplied by `scales` factor
+    * `power=4` - if `policy=poly` - the learning rate will be `= learning_rate * pow(1 - current_iteration / max_batches, power)`
 
-    * `scales=.1,.1` - scales for `policy=steps`, f.e. if `steps=8000,9000` and the current iteration number is `10000` then `current_learning_rate = learning_rate * scales[0] * scales[1] = 0.001 * 0.1 * 0.1 = 0.00001`
+    * `sgdr_cycle=1000` - if `policy=sgdr` - the initial number of iterations in cosine-cycle
+
+    * `sgdr_mult=2` - if `policy=sgdr` - multiplier for cosine-cycle https://towardsdatascience.com/https-medium-com-reina-wang-tw-stochastic-gradient-descent-with-restarts-5f511975163
+
+    * `steps=8000,9000,12000` - if `policy=steps` - at these numbers of iterations the learning rate will be multiplied by `scales` factor
+
+    * `scales=.1,.1,.1` - if `policy=steps` - f.e. if `steps=8000,9000,12000`, `scales=.1,.1,.1` and the current iteration number is `10000` then `current_learning_rate = learning_rate * scales[0] * scales[1] = 0.001 * 0.1 * 0.1 = 0.00001`
+
 
 For training Recurrent networks:
 * Object Detection/Tracking on Video - if are used `[conv-lstm]` or `[crnn]` layers in additional to [connected] and `[convolutional]` layers
