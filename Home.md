@@ -16,3 +16,5 @@ There are several tasks that are implemented in the Darknet framework:
 ### Meaning of configuration parameters in the cfg-files
 
 1. CFG-Parameters in the `[net]` section: https://github.com/AlexeyAB/darknet/wiki/CFG-Parameters-in-the-%5Bnet%5D-section
+
+2. CFG-Parameters in the different layers: https://github.com/AlexeyAB/darknet/wiki/CFG-Parameters-in-the-different-layers
