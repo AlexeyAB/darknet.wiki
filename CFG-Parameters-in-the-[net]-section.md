@@ -61,18 +61,18 @@
 
 
 For training Recurrent networks:
-* Object Detection/Tracking on Video - if are used `[conv-lstm]` or `[crnn]` layers in additional to [connected] and `[convolutional]` layers
-* Text generation - if are used `[lstm]` or `[rnn]` layers in additional to [connected] layers
+* Object Detection/Tracking on Video - if `[conv-lstm]` or `[crnn]` layers are used in additional to `[connected]` and `[convolutional]` layers
+* Text generation - if `[lstm]` or `[rnn]` layers are used in additional to [connected] layers
 
     * `track=1` - if is set `1` then the training will be performed in Recurrents-tyle for image sequences
 
     * `time_steps=16` - training will be performed for a random image sequence that contains 16 images from `train.txt` file 
         * for `[convolutional]`-layers: `mini_batch = time_steps*batch/subdivisions`
-        * for `[conv_lstm]`-recurrent-layers: `sequence=16` and `mini_batch = batch/subdivisions`
+        * for `[conv_lstm]`-recurrent-layers: `mini_batch = batch/subdivisions` and `sequence=16`
 
     * `augment_speed=3` - if set `3` then can be used each `1st, 2nd or 3rd` image randomly, i.e. can be used 16 images with indexes `0, 1, 2, ... 15` or `110, 113, 116, ... 155` from `train.txt` file
 
-    * `sequential_subdivisions=8` - lower value increases the sequence of images, so if `time_steps=16 batch=16 sequential_subdivisions=8`, then will be loaded `time_steps*batch/sequential_subdivisions = 16*16*8 = 32` sequential images with the same data-augmentation, so the model will be trained for sequence of 32 video-frames
+    * `sequential_subdivisions=8` - lower value increases the sequence of images, so if `time_steps=16 batch=16 sequential_subdivisions=8`, then will be loaded `time_steps*batch/sequential_subdivisions = 16*16/8 = 32` sequential images with the same data-augmentation, so the model will be trained for sequence of 32 video-frames
 
-    * `seq_scales=0.5, 0.5` - increasing sequence of images at some steps, the coefficients to which the original `sequential_subdivisions` value will be multiplied (and `batch` will be dividied, so the weights will be updated rarely) at correspond `steps` if is used `policy=steps` or `policy=sgdr`
+    * `seq_scales=0.5, 0.5` - increasing sequence of images at some steps, i.e. the coefficients to which the original `sequential_subdivisions` value will be multiplied (and `batch` will be dividied, so the weights will be updated rarely) at correspond `steps` if is used `policy=steps` or `policy=sgdr`
 
