@@ -3,7 +3,7 @@
 1. `[net]` section
     * `batch=1` - number of samples (images, letters, ...) which will be precossed in one batch
 
-    * `subdivisions=1` - number of mini_batches in one batch, size `mini_batch = batch/subdivisions`, so GPU processes `mini_batch` samples at once, and the weights will be updated for `batch` samples
+    * `subdivisions=1` - number of mini_batches in one batch, size `mini_batch = batch/subdivisions`, so GPU processes `mini_batch` samples at once, and the weights will be updated for `batch` samples (1 iteration processes `batch` images)
 
     * `width=416` - network size (width), so every image will be resized to the network size during Training and Detection
 
@@ -25,7 +25,7 @@
 
     * `hue=.1` - randomly changes hue (color) during training https://en.wikipedia.org/wiki/HSL_and_HSV
 
-    * `blur=1` - blur will be applied randomly in 50% of the time: if `1` - will be blured background except objects with `blur_kernel=31`, if `>1` - will be blured whole image with `blur_kernel=blur` (detection only, if OpenCV is used)
+    * `blur=1` - blur will be applied randomly in 50% of the time: if `1` - will be blured background except objects with `blur_kernel=31`, if `>1` - will be blured whole image with `blur_kernel=blur` (only for detection and if OpenCV is used)
 
     * `min_crop=224` - minimum size of randomly cropped image (classification only)
 
@@ -33,7 +33,11 @@
 
     * `aspect=.75` - aspect ration can be changed during croping from `0.75` - to `1/0.75` (classification only)
 
+    * `letter_box=1` - keeps aspect ratio of loaded images during training (detection training only, but to use it during detection-inference - use flag `-letter_box` at the end of detection command)
 
+    * data augmentation in the last `[yolo]`-layer
+        * `jitter=0.3` - randomly changes size of image and its aspect ratio from x`(1 - 2*jitter)` to x`(1 + 2*jitter)`
+        * `random=1` - randomly resizes network size after each 10 batches (iterations) from `/1.4` to `x1.4` with keeping initial aspect ratio of network size
 
 * Optimizator:
 
