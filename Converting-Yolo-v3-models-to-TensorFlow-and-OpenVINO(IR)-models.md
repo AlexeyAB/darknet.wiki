@@ -21,6 +21,8 @@ cd tensorflow-yolo-v3
 
 * run this command `python3 convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3.weights`
 
+for tiny: `python3 convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3-tiny.weights --tiny`
+
 * you will get TensorFlow model `frozen_darknet_yolov3_model.pb`
 
 
@@ -67,3 +69,46 @@ After converting the Darknet Yolo v3 model to the TensorFlow model, you can conv
 * More: https://docs.openvinotoolkit.org/latest/_inference_engine_samples_object_detection_demo_yolov3_async_README.html
 
 * Also read: https://github.com/PINTO0309/OpenVINO-YoloV3
+
+----
+
+### Run Yolo v3 models on OpenCV-dnn with OpenVINO DL-IE backend: 
+
+* Install OpenCV by using these bash-commands: https://github.com/opencv/opencv/wiki/Intel's-Deep-Learning-Inference-Engine-backend
+```
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+ -D WITH_INF_ENGINE=ON \
+ -D ENABLE_CXX11=ON \
+ -D BUILD_EXAMPLES=OFF \
+ -D WITH_FFMPEG=ON \
+ -D WITH_V4L=OFF \
+ -D WITH_LIBV4L=ON \
+ -D OPENCV_ENABLE_PKG_CONFIG=ON \
+ -D BUILD_TESTS=OFF \
+ -D BUILD_PERF_TESTS=OFF \
+ -D INF_ENGINE_LIB_DIRS="/opt/intel/openvino/deployment_tools/inference_engine/lib/intel64" \
+ -D INF_ENGINE_INCLUDE_DIRS="/opt/intel/openvino/deployment_tools/inference_engine/include" \
+ -D CMAKE_FIND_ROOT_PATH="/opt/intel/openvino/" \
+ ..
+
+make -j8
+sudo make install
+```
+
+* Compile this sample by using `make` command: [ocv_yolov3.zip](https://github.com/AlexeyAB/darknet/files/3386408/ocv_yolov3.zip)
+
+    Or use original sample: https://github.com/opencv/opencv/blob/master/samples/dnn/object_detection.cpp
+
+
+* Download `yolov3-tiny.cfg` & `yolov3-tiny.weights` files: https://pjreddie.com/darknet/yolo/
+    * https://raw.githubusercontent.com/pjreddie/darknet/master/cfg/yolov3-tiny.cfg
+    * https://pjreddie.com/media/files/yolov3-tiny.weights
+
+* Run command:
+`./ocv_yolo --config=yolov3-tiny.cfg --model=yolov3-tiny.weights --input=test.mp4 --width=416 --height=416 --classes=coco.names --scale=0.00392 --rgb --backend=2 --target=3`
+
+Where are:
+```
+--backend 0(auto), 1(Halide), 2(Intel-Engine), 3(OpenCV-impl)
+--target 0(CPU), 1(OpenCL), 2(OpenCV-FP16), 3(VPU)
+```
