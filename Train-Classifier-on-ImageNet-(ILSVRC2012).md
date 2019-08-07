@@ -30,6 +30,7 @@ top=5
 ```
 
 * `darknet53.cfg` - network structure: https://github.com/AlexeyAB/darknet/blob/master/cfg/darknet53.cfg
+
 Look at other models for Classifier: https://pjreddie.com/darknet/imagenet/
 
 ----
