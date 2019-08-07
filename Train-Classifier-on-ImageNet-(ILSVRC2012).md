@@ -8,11 +8,11 @@
 
 3. `imagenet1k.train.list` - paths to Training images
 
-4. Annotated Training images - you can get Images and `imagenet1k.train.list` file by using this script **138 GB** https://github.com/AlexeyAB/darknet/blob/master/scripts/get_imagenet_train.sh
+4. Annotated Training images - you can get these Images and `imagenet1k.train.list` file by using this script **138 GB** https://github.com/AlexeyAB/darknet/blob/master/scripts/get_imagenet_train.sh
 
 5. `imagenet1k.val.list` - paths to Validation images (for checking accuracy Top1 / Top5)
 
-6. Annotated Validation images - you can get Images and `imagenet1k.val.list` file by using these scripts:
+6. Annotated Validation images - you can get these Images and `imagenet1k.val.list` file by using these scripts:
     * images - **6.3 GB**: http://www.image-net.org/challenges/LSVRC/2012/nnoupb/ILSVRC2012_img_val.tar
     * annotations - **2.2 MB**: http://www.image-net.org/challenges/LSVRC/2012/nnoupb/ILSVRC2012_bbox_val_v3.tgz
     * Set validation labels: https://github.com/AlexeyAB/darknet/blob/master/scripts/imagenet_label.sh
