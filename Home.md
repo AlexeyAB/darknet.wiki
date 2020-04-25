@@ -13,13 +13,17 @@ There are several tasks that are implemented in the Darknet framework:
 * GO playing: https://pjreddie.com/darknet/darkgo-go-in-darknet/
 * GAN Nightmare: https://pjreddie.com/darknet/nightmare/
 
-### Training and Evaluation of speed and accuracy
+### Training and Evaluation of speed and accuracy on MS COCO
 
 1. Train Classifier on ImageNet (ILSVRC2012): https://github.com/AlexeyAB/darknet/wiki/Train-Classifier-on-ImageNet-(ILSVRC2012)
 
 2. Train YOLOv4 Detector on MS COCO (trainvalno5k 2014) dataset: https://github.com/AlexeyAB/darknet/wiki/Train-Detector-on-MS-COCO-(trainvalno5k-2014)-dataset
 
-3. How to evaluate accuracy and speed of YOLOv4: https://github.com/AlexeyAB/darknet/wiki/How-to-evaluate-accuracy-and-speed-of-YOLOv4
+3. How to evaluate accuracy and speed of YOLOv4 on MS COCO dataset: https://github.com/AlexeyAB/darknet/wiki/How-to-evaluate-accuracy-and-speed-of-YOLOv4
+
+### Training and Evaluation on other Datasets
+
+1. Train and Evaluate Detector on Pascal VOC (VOCtrainval 2007 2012) dataset: https://github.com/AlexeyAB/darknet/wiki/Train-and-Evaluate-Detector-on-Pascal-VOC-(VOCtrainval-2007-2012)-dataset
 
 ### Meaning of configuration parameters in the cfg-files
 
