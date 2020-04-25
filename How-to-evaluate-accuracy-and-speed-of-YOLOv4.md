@@ -62,7 +62,7 @@ Accuracy and FPS on RTX 2070 (R) and Tesla V100 (V):
 Result - paper: https://arxiv.org/abs/2004.10934
 ![image](https://user-images.githubusercontent.com/4096485/80281551-95c47f80-8714-11ea-8c4e-a1239c212375.png)
 
-![comparison](https://user-images.githubusercontent.com/4096485/80281585-e76d0a00-8714-11ea-9bb8-f5b583b9fd3f.png)
+![comparison](https://user-images.githubusercontent.com/4096485/80286436-18a90280-8734-11ea-8ddf-2d32ee5e87c6.png)
 
 ----
 
