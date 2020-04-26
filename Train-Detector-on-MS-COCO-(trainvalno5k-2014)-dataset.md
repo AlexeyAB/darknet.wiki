@@ -55,6 +55,8 @@ You will get files
 
 ### Detection:
 
+Note: The results in the paper were obtained using training on 1 GPU (all parameters in yolov4.cfg by default, except for width=512 height=512)
+
 Detect on the image:
 
 `./darknet detector test cfg/coco.data cfg/yolov4.cfg backup/yolov4_final.weights dog.jpg -ext_output`
