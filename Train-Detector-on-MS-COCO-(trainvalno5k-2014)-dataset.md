@@ -37,6 +37,8 @@ eval=coco
 
 ### Training
 
+**Note**: The results in the paper were obtained using training on 1 GPU (all parameters in yolov4.cfg by default, except for width=512 height=512)
+
 * Training command:
 
 `./darknet detector train cfg/coco.data cfg/yolov4.cfg csdarknet53-omega.conv.105`
@@ -54,8 +56,6 @@ You will get files
 ----
 
 ### Detection:
-
-Note: The results in the paper were obtained using training on 1 GPU (all parameters in yolov4.cfg by default, except for width=512 height=512)
 
 Detect on the image:
 
