@@ -20,7 +20,7 @@ eval=coco
 7. Rename the file  `/results/coco_results.json` to `detections_test-dev2017_yolov4_results.json` and compress it to `detections_test-dev2017_yolov4_results.zip`
 8. Submit file `detections_test-dev2017_yolov4_results.zip` to the MS COCO evaluation server for the `test-dev2019 (bbox)`  https://competitions.codalab.org/competitions/20794#participate
 
-You will get such results (AP=0.435 and AP50=0.657) in the end of file [View scoring output log](https://newcodalab.lri.fr/prod-private/submission_stdout/601292/6daa9/stdout.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=8aef3a8fa9340059d4b623cd9b977df4410cf6ddbdd8eb8bc58ffaf20af51801&X-Amz-Date=20200425T134108Z&X-Amz-Credential=AZIAIOSAODNN7EX123LE%2F20200425%2Fnewcodalab%2Fs3%2Faws4_request)
+You will get such results (AP=0.435 and AP50=0.657) in the end of file `View scoring output log`
 ```
 overall performance
  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.435
