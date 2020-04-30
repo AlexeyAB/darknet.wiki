@@ -8,7 +8,12 @@
 
     (**change `width=512 height=512` in cfg-file**)
 
-    * if you use GPU with only 8 GB-RAM, then set subdivisions to `subdivisions=16` in cfg-file, but accuracy may be `0.1%` lower
+    **higher subdivisions= - lower accuracy (AP):**
+    * for 32 GB GPU-VRAM set `subdivisions=8` in cfg-file
+    * for 16-24 GPU-VRAM set `subdivisions=16` in cfg-file
+    * for 8-12 GB GPU-VRAM
+        * set `subdivisions=32` in cfg-file (if Out Of Memory occurs - set `random=1.34` for `[yolo]` layers)
+        * or set `width=416 height=416 batch=64 subdivisions=16` (if Out Of Memory occurs - set `random=1.34` for `[yolo]` layers)
 
     * if you compiled Darknet without OpenCV and disabled `mosaic=0` then accuracy may be `~2%` lower
 
