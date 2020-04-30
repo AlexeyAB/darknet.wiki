@@ -8,7 +8,7 @@
 
     (**change `width=512 height=512` in cfg-file**)
 
-    **higher subdivisions= - lower accuracy (AP):**
+    `mini_batch_size = batch / subdivisions`, **so higher subdivisions= - lower accuracy (AP):**
     * for 32 GB GPU-VRAM set `subdivisions=8` in cfg-file
     * for 16-24 GPU-VRAM set `subdivisions=16` in cfg-file
     * for 8-12 GB GPU-VRAM
