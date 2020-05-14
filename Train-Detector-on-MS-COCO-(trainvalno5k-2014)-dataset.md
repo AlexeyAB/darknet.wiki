@@ -9,7 +9,7 @@
     (**change `width=512 height=512` in cfg-file**)
 
     `mini_batch_size = batch / subdivisions`, **so higher subdivisions= - lower accuracy (AP):**
-    * for 32 GB GPU-VRAM set `subdivisions=8` in cfg-file
+    * for 32 GB GPU-VRAM set `subdivisions=8` in cfg-file ([yolov4.weights](https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov4.weights) is trained on 1 x V100-32GB)
     * for 16-24 GPU-VRAM set `subdivisions=16` in cfg-file
     * for 8-12 GB GPU-VRAM set `subdivisions=32` in cfg-file (if Out Of Memory occurs - set `random=1.34` for `[yolo]` layers)
 
