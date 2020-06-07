@@ -1,5 +1,7 @@
 ## Darknet (neural network framework)
 
+FAQ - frequently asked questions: https://github.com/AlexeyAB/darknet/wiki/FAQ---frequently-asked-questions
+
 ### Basic terms:
 
 * `cfg-files` - are structures of neural networks: https://github.com/AlexeyAB/darknet/tree/master/cfg
