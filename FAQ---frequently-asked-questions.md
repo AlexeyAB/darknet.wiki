@@ -1,5 +1,5 @@
 1. [I get low accuracy](#1-i-get-low-accuracy)
-2. [Darknet training/detection crashes with an error](2-darknet-trainingdetection-crashes-with-an-error)
+2. [Darknet training/detection crashes with an error](#2-darknet-trainingdetection-crashes-with-an-error)
 
 
 ----
