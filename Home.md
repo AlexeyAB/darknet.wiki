@@ -1,6 +1,6 @@
 ## Darknet (neural network framework)
 
-FAQ - frequently asked questions: https://github.com/AlexeyAB/darknet/wiki/FAQ---frequently-asked-questions
+FAQ - frequently asked questions: [FAQ - frequently asked questions](https://github.com/AlexeyAB/darknet/wiki/FAQ---frequently-asked-questions)
 
 ### Basic terms:
 
