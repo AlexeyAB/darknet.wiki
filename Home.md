@@ -1,5 +1,7 @@
 ## Darknet (neural network framework)
 
+YOLOv4 model zoo: https://github.com/AlexeyAB/darknet/wiki/YOLOv4-model-zoo
+
 FAQ - frequently asked questions: [FAQ - frequently asked questions](https://github.com/AlexeyAB/darknet/wiki/FAQ---frequently-asked-questions)
 
 ### Basic terms:
