@@ -13,6 +13,8 @@
 
     * `inputs=256` - network size (inputs) is used for non-image data: letters, prices, any custom data
 
+    * `max_chart_loss=20` - max value of Loss in the image `chart.png` 
+
 **For training only**
 
 * Contrastive loss:
