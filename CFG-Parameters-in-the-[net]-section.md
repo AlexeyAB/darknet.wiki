@@ -15,6 +15,12 @@
 
 **For training only**
 
+* Contrastive loss:
+
+    * `contrastive=1` - use Supervised contrastive loss for training Classifier (should be used with `[contrastive]` layer)
+
+    * `unsupervised=1` - use Unsupervised contrastive loss for training Classifier on images without labels (should be used with `contrastive=1` parameter and with `[contrastive]` layer)
+
 * Data augmentation:
 
     * `angle=0` - randomly rotates images during training (classification only)
@@ -35,9 +41,21 @@
 
     * `letter_box=1` - keeps aspect ratio of loaded images during training (detection training only, but to use it during detection-inference - use flag `-letter_box` at the end of detection command)
 
+    * `cutmix=1` - use CutMix data augmentation (for Classifier only, not for Detector)
+
+    * `mosaic=1` - use Mosaic data augmentation (4 images in one)
+
+    * `mosaic_bound=1` - limits the size of objects when `mosaic=1` is used (does not allow bounding boxes to leave the borders of their images when Mosaic-data-augmentation is used)
+
     * data augmentation in the last `[yolo]`-layer
         * `jitter=0.3` - randomly changes size of image and its aspect ratio from x`(1 - 2*jitter)` to x`(1 + 2*jitter)`
         * `random=1` - randomly resizes network size after each 10 batches (iterations) from `/1.4` to `x1.4` with keeping initial aspect ratio of network size
+
+    * `adversarial_lr=1.0` - Changes all detected objects to make it unlike themselves from neural network point of view. The neural network do an adversarial attack on itself
+
+    * `attention=1` - shows points of attention during training
+
+    * `gaussian_noise=1` - add gaussian noise
 
 * Optimizator:
 
@@ -63,6 +81,8 @@
 
     * `scales=.1,.1,.1` - if `policy=steps` - f.e. if `steps=8000,9000,12000`, `scales=.1,.1,.1` and the current iteration number is `10000` then `current_learning_rate = learning_rate * scales[0] * scales[1] = 0.001 * 0.1 * 0.1 = 0.00001`
 
+
+    * `label_smooth_eps=0.1` - use label smoothing for training Classifier
 
 For training Recurrent networks:
 * Object Detection/Tracking on Video - if `[conv-lstm]` or `[crnn]` layers are used in additional to `[connected]` and `[convolutional]` layers
