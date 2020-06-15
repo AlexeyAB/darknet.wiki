@@ -20,7 +20,7 @@
 
     * `dilation=1` - size of dilation (1 by default)
 
-    * `activation=leaky` - activation function after convolution: `logistic (by default), loggy, relu, elu, selu, relie, plse, hardtan, lhtan, linear, ramp, leaky, tanh, stair`
+    * `activation=leaky` - activation function after convolution: `logistic (by default), loggy, relu, elu, selu, relie, plse, hardtan, lhtan, linear, ramp, leaky, tanh, stair, relu6, swish, mish`
 
 ----
 
@@ -48,7 +48,17 @@
 
 * `[shortcut]` - residual connection (ResNet) 
 
-    * `from=-3` - relative layer number, preforms element-wise adding of two layers: previous-layer and layer specified in `from=` parameter
+    * `from=-3,-5` - relative layer numbers, preforms element-wise adding of several layers: previous-layer and layers specified in `from=` parameter
+
+    * `weights_type=per_feature` - will be used weights for shortcut `y[i] = w1*layer1[i] + w2*layer2[i] ...`
+        * `per_feature` - 1 weights per layer/feature
+        * `per_channel` - 1 weights per channel
+        * `none` - weights will not be used (by default)
+
+    * `weights_normalization=softmax` - will be used weights normalization
+        * `softmax` - softmax normalization
+        * `relu` - relu normalization
+        * `none` - without weights normalization - unbound weights (by default)
 
     * `activation=linear` - activation function after shortcut/residual connection (linear by default)
 
@@ -60,11 +70,19 @@
 
 ----
 
-* `[scale_channels]` - scales channels (squeeze-and-excitation blocks) 
+* `[scale_channels]` - scales channels (SE: squeeze-and-excitation blocks) or (ASFF: adaptively spatial feature fusion) -it multiplies elements of one layer by elements of another layer
 
     * `from=-3` - relative layer number, performs multiplication of all elements of channel `N` from layer `-3`, by one element of channel `N` from the previous layer `-1` (i.e. `for(int i=0; i < b*c*h*w; ++i) output[i] = from_layer[i] * previous_layer[i/(w*h)];` )
 
+    * `scale_wh=0` - SE-layer (previous layer 1x1xC), `scale_wh=1` - ASFF-layer (previous layer WxHx1)
+
     * `activation=linear` - activation function after scale_channels-layer (linear by default)
+
+----
+
+* `[sam]` - Spatial Attention Module (SAM) - it multiplies elements of one layer by elements of another layer
+
+    * `from=-3` - relative layer number (this and previous layers should be the same size WxHxC)
 
 ----
 
@@ -92,7 +110,7 @@
 
 ----
 
-* `[yolo]` - detection layer for Yolo v3
+* `[yolo]` - detection layer for Yolo v3 / v4
 
     * `mask = 3,4,5` - indexes of `anchors` which are used in this [yolo]-layer
 
@@ -110,6 +128,25 @@
 
     * `random=1` - randomly resizes network for each 10 iterations from `1/1.4` to `1.4`(data augmentation parameter is used only from the last layer)
 
+    * `resize=1.5` - randomly resizes image in range: `1/1.5 - 1.5x`
+
+    * `max=200` - maximum number of objects per image during training
+
+    * `counters_per_class=100,10,1000` - number of objects per class in Training dataset to eliminate the imbalance
+
+    * `label_smooth_eps=0.1` - label smoothing
+
+    * `scale_x_y=1.05` - eliminate grid sensitivity
+
+    * `iou_thresh=0.2` - use many anchors per object if `IoU(Obj, Anchor) > 0.2`
+
+    * `iou_loss=mse` - IoU-loss: `mse, giou, diou, ciou`
+
+    * `iou_normalizer=0.07` - normalizer for delta-IoU
+
+    * `cls_normalizer=1.0` - normalizer for delta-Objectness
+
+    * `max_delta=5` - limits delta for each entry
 
 
 ----
@@ -152,7 +189,14 @@
 
     * `peephole=0` - if `1` then will be used Peephole (additional 3 conv-layers), if `0` will not (1 by default)
 
+    * `bottleneck=0` - if `1` then will be used reduced optimal versionn of conv-lstm layer
+
     * `activation=leaky` - activation function for each of 8 or 11 convolutional-layers in the [conv_lstm]-layer (linear by default)
+
+    * `lstm_activation=tanh` - activation for G (gate: `g = tanh(wg + ug)`) and C (memory cell: `h = o * tanh(c)`) 
+
+![Detailed-architecture-of-the-peephole-LSTM](https://user-images.githubusercontent.com/4096485/84658918-484bde00-af1f-11ea-9962-49c2eaf1a1c5.png)
+
 
 ----
 
@@ -167,9 +211,22 @@
 * `[dropout]` - dropout layer
     * `probability=0.5` - dropout probability - what part of inputs will be zeroed (0.5 = 50% by default)
 
+    * `dropblock=1` - use as DropBlock
+
+    * `dropblock_size_abs=7` - size of DropBlock in pixels 7x7
+
 ----
 
 * `[softmax]` - SoftMax CE (cross entropy) layer - Categorical cross-entropy for multi-class classification
+
+----
+
+* `[contrastive]` - Contrastive loss layer for Supervised and Unsupervised learning 
+    (should be set `[net] contrastive=1` and optionally `[net] unsupervised=1`) 
+
+    * `classes=1000` - number of classes
+
+    * `temperature=1.0` - temperature
 
 ----
 
