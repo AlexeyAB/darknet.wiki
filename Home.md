@@ -4,6 +4,10 @@ YOLOv4 model zoo: https://github.com/AlexeyAB/darknet/wiki/YOLOv4-model-zoo
 
 FAQ - frequently asked questions: [FAQ - frequently asked questions](https://github.com/AlexeyAB/darknet/wiki/FAQ---frequently-asked-questions)
 
+Google Colab - use free GPU in Cloud for easy step-by-step examples of Detection and Training:
+* Compilation and **Detection** [colab](https://colab.research.google.com/drive/12QusaaRj_lUwCGDvQNfICpa7kA7_a2dE) and [video](https://youtu.be/mKAEGSxwOAY)
+* Compilation and **Training** [colab](https://colab.research.google.com/drive/1_GdoqCJWXsChrOiY8sZMr_zbr_fH-0Fg) and [video](https://youtu.be/mmj3nxGT2YQ)
+
 ### Basic terms:
 
 * `cfg-files` - are structures of neural networks: https://github.com/AlexeyAB/darknet/tree/master/cfg
