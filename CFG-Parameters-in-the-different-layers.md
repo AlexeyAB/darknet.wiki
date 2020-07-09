@@ -148,6 +148,17 @@
 
     * `max_delta=5` - limits delta for each entry
 
+* parameters for tracking if contrastive learning is used:
+
+    * `track_history_size = 5` - find similiraty on 5 previous frames [1 - inf)
+
+    * `sim_thresh = 0.8` - similarity threshold to consider an object on two frames the same (0.0 to 1.0)
+
+    * `dets_for_show = 2` - number of frames with this object before Show it [0 - inf)
+
+    * `dets_for_track = 8` - number of frames with this object before Track it [0 - inf)
+
+    * `track_ciou_norm = 0.3` - take into account CIoU (0.0 to 1.0)
 
 ----
 
@@ -224,9 +235,15 @@
 * `[contrastive]` - Contrastive loss layer for Supervised and Unsupervised learning 
     (should be set `[net] contrastive=1` and optionally `[net] unsupervised=1`) 
 
+    * `yolo_layer= -2` - index (absolute or relative) of reletated [yolo] layer
+
     * `classes=1000` - number of classes
 
     * `temperature=1.0` - temperature
+
+    * `cls_normalizer=1.0` - normalizer for delta-Objectness
+
+    * `max_delta=5` - limits delta for each entry
 
 ----
 
