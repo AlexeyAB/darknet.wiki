@@ -1,6 +1,6 @@
 # YOLOv4 model zoo
 
-We provide a collection of [COCO]() pre-trained files of [YOLOv4]() series models.
+We provide a collection of [COCO]() pre-trained files of [YOLOv4]() series models: https://hackmd.io/NFj2NrmqTcefjc2l94KjpQ?view#Model-descriptions
 
 ## COCO pre-trained files (512x512)
 
